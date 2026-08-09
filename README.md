@@ -11,6 +11,13 @@
 
 Opens the macOS color panel (its magnifier can sample any pixel on screen), then copies the picked colour as code in the requested format and shows it. Stdlib only. Formats: compose | swiftui | hex | xml
 
+## Screenshot
+
+<!-- Add a screenshot at docs/screenshot.png, then uncomment:
+<p align="center"><img src="docs/screenshot.png" alt="ColorPicker screenshot" width="640"></p>
+-->
+_Screenshot coming soon._
+
 ## Installation
 
 Clone the private repository, then run the documented commands from its root. Install any dependencies listed under Requirements.
