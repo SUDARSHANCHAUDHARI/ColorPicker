@@ -1,18 +1,35 @@
-# ColorPicker
+<h1 align="center">ColorPicker</h1>
 
-Menu-bar colour picker (SwiftBar/xbar plugin + helper). Opens the macOS colour panel — use its
-magnifier to sample any pixel on screen — then copies the colour as code. Stdlib only.
+<p align="center">Opens the macOS color panel (its magnifier can sample any pixel on screen), then copies the picked colour as…</p>
 
-Formats: **Compose** `Color(0xFFRRGGBB)`, **SwiftUI** `Color(red:…,green:…,blue:…)`, **Hex** `#RRGGBB`, **Android XML** `#RRGGBB`.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white" alt="Python 3">
+  <img src="https://img.shields.io/badge/platform-macOS-000000?logo=apple" alt="macOS">
+  <img src="https://img.shields.io/badge/version-1.0-6f42c1" alt="Version 1.0">
+  <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license">
+</p>
 
-## Install (SwiftBar)
+Opens the macOS color panel (its magnifier can sample any pixel on screen), then copies the picked colour as code in the requested format and shows it. Stdlib only. Formats: compose | swiftui | hex | xml
+
+## Usage
+
 ```bash
-ln -sf "$PWD/colorpickerbar.py" \
-  "$HOME/SUDARSHAN_CODE/sudarshan_repos/Config/AILaunchers/cockpit/plugins/colorpickerbar.py"
+python3 colorpicker.py compose        # pick → copy Compose Color(0xFF……)
+python3 colorpicker.py swiftui|hex|xml
+python3 colorpicker.py --test 255 0 0 compose   # convert without the picker (for testing)
+python3 colorpicker.py --about
 ```
-Only `colorpickerbar.py` goes in the plugin dir; it calls `colorpicker.py`.
 
-## Use
-🎨 → Pick → Compose / SwiftUI / Hex / Android XML → colour panel opens → pick → copied to clipboard.
+## Requirements
 
-CLI: `python3 colorpicker.py compose|swiftui|hex|xml` · `--test R G B FMT` · `--about`
+- Python 3 (standard library only — no dependencies)
+
+## About
+
+**ColorPicker** v1.0 — part of the SudarshanTechLabs Tools collection.
+
+Author: Sudarshan Chaudhari · Company: SudarshanTechLabs  
+© 2026 SudarshanTechLabs. All rights reserved.  
+[sunny.sudarshan@gmail.com](mailto:sunny.sudarshan@gmail.com)
+
+Licensed under the [MIT License](LICENSE).
