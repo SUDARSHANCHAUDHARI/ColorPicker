@@ -21,8 +21,10 @@ ABOUT = ("\n  ColorPicker v1.0\n  Author:  Sudarshan Chaudhari\n  Company: Sudar
 
 
 def notify(msg: str):
-    subprocess.run(["osascript", "-e",
-                    f'display notification "{msg}" with title "ColorPicker"'], check=False)
+    # Pass the text as an argument, never spliced into the AppleScript source.
+    subprocess.run(["osascript", "-e", "on run argv",
+                    "-e", 'display notification (item 1 of argv) with title "ColorPicker"',
+                    "-e", "end run", msg], check=False)
 
 
 def pbcopy(text: str):
@@ -37,6 +39,8 @@ def pick_rgb():
         return None
     try:
         parts = [int(x) for x in r.stdout.strip().split(",")]
+        if len(parts) < 3:
+            return None
         return tuple(round(v * 255 / 65535) for v in parts[:3])
     except ValueError:
         return None
@@ -62,6 +66,8 @@ def main():
         return
     if len(sys.argv) >= 6 and sys.argv[1] == "--test":
         rgb = (int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]))
+        if not all(0 <= v <= 255 for v in rgb):
+            sys.exit("r, g, b must be 0-255")
         print(fmt(rgb, sys.argv[5]))
         return
     kind = sys.argv[1] if len(sys.argv) > 1 else "compose"

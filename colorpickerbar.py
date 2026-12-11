@@ -13,7 +13,8 @@ PY = sys.executable or "/usr/bin/python3"
 
 
 def item(label, kind):
-    print(f"{label} | shell={PY} param1={HELPER} param2={kind} terminal=false")
+    # Quote paths so a space in the install path does not split the parameter.
+    print(f'{label} | shell="{PY}" param1="{HELPER}" param2={kind} terminal=false')
 
 
 print("🎨")
